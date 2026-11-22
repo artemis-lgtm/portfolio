@@ -67,6 +67,8 @@
     background:linear-gradient(90deg,rgba(232,184,79,0.05),rgba(107,140,199,0.05));}
   .goal-box{flex:1;min-width:0;padding:9px 16px;}
   .goal-box+.goal-box{border-left:1px solid var(--border);}
+  .goals{flex-wrap:wrap;} .goals .goal-box.pf-personal{flex:1 1 50%;} .goals .goal-box.usd{flex:1 1 100%;}
+  .goal-box.row2{border-top:1px solid var(--border);} .goal-box.row2:nth-of-type(4){border-left:none;}
   .goal-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:2px;}
   .goal-val{font-size:20px;font-weight:900;line-height:1.15;}
   .goal-sub{font-size:11px;color:var(--text-dim);margin-top:2px;}
@@ -356,6 +358,18 @@
     <div class="goal-val" style="color:var(--accent);">2,000 SOL</div>
     <div class="goal-sub" id="sol-goal-text">Loading...</div>
     <div class="goal-track"><div class="goal-fill" id="sol-goal-bar" style="width:0%;background:var(--accent);"></div></div>
+  </div>
+  <div class="goal-box pf-personal row2">
+    <div class="goal-label" style="color:#e06478;">Short-Term Goal</div>
+    <div class="goal-val" style="color:#e06478;">300 TSLA</div>
+    <div class="goal-sub" id="tsla-goal-text">Loading...</div>
+    <div class="goal-track"><div class="goal-fill" id="tsla-goal-bar" style="width:0%;background:#e06478;"></div></div>
+  </div>
+  <div class="goal-box pf-personal row2">
+    <div class="goal-label" style="color:#a7e8de;">Short-Term Goal</div>
+    <div class="goal-val" style="color:#a7e8de;">100 SpaceX</div>
+    <div class="goal-sub" id="spcx-goal-text">Loading...</div>
+    <div class="goal-track"><div class="goal-fill" id="spcx-goal-bar" style="width:0%;background:#a7e8de;"></div></div>
   </div>
 </div>
 
@@ -859,6 +873,13 @@ function renderPortfolio(){
   const solPct=Math.min(Math.round((totalSol/2000)*100),100);
   document.getElementById('sol-goal-text').textContent=`${totalSol.toLocaleString('en-US',{maximumFractionDigits:4})} SOL -- ${solPct}% complete`;
   document.getElementById('sol-goal-bar').style.width=solPct+'%';
+  // Share goals (Austin 2026-11-22): 300 TSLA, 100 SpaceX (SPCX), counted from live equity rows incl. manual adds
+  [['TSLA',300,'tsla'],['SPCX',100,'spcx']].forEach(([sym,goal,id])=>{
+    const have=_hp.filter(p=>p.name===sym).reduce((a,p)=>a+(+p.qty||0),0);
+    const pct=Math.min(Math.round(have/goal*100),100);
+    document.getElementById(id+'-goal-text').textContent=`${have.toLocaleString('en-US',{maximumFractionDigits:4})} shares -- ${pct}% complete`;
+    document.getElementById(id+'-goal-bar').style.width=pct+'%';
+  });
   }
 
 
@@ -1833,6 +1854,10 @@ setInterval(refresh,30000);
     });
     var d0=new Date(HRAW.start+'T00:00:00Z'), dates=new Array(n);
     for(var i=0;i<n;i++) dates[i]=new Date(d0.getTime()+i*86400000).toISOString().slice(0,10);
+    // Last point = live value of the charted positions, redrawn on every price refresh (Austin 11/22:
+    // the line froze at 9/10 and never moved with the live total). Today replaces today's close; else appended.
+    var todayIso=new Date().toISOString().slice(0,10);
+    if(covTot>0){ if(dates[n-1]===todayIso) vals[n-1]=covTot; else if(dates[n-1]<todayIso){ dates.push(todayIso); vals.push(covTot); n++; } }
     HIST={dates:dates,values:vals};
     // A portfolio with a start date (Higney International: July 2024) charts from there.
     if(typeof PF!=='undefined'&&PF.since){var k0=dates.findIndex(function(d){return d>=PF.since;});if(k0>0)HIST={dates:dates.slice(k0),values:vals.slice(k0)};}
