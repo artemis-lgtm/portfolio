@@ -572,16 +572,16 @@ const HI_CRYPTO=[
 
 const P_EQUITIES=[
   {sym:'TSLA',name:'Tesla',shares:180,proxyKey:'TSLA',color:'var(--light-teal)'},
-  {sym:'MSTR',name:'Strategy',shares:180,proxyKey:'MSTR',color:'var(--light-teal)'},
+  {sym:'MSTR',name:'Strategy',shares:210,proxyKey:'MSTR',color:'var(--light-teal)'},
   {sym:'GME',name:'GameStop',shares:270,proxyKey:'GME',color:'var(--light-teal)'},
   {sym:'GME+',name:'GME+',shares:30,proxyKey:'GME',color:'var(--light-teal)'},
   {sym:'Metaplanet',name:'Metaplanet',shares:3600,proxyKey:'3350.T',color:'var(--light-teal)',isJpy:true},
   {sym:'BMNR',name:'BitMine Immersion',shares:200,proxyKey:'BMNR',color:'var(--light-teal)'},
-  {sym:'SPCX',name:'SpaceX',shares:17,proxyKey:'SPCX',color:'var(--light-teal)'},
+  {sym:'SPCX',name:'SpaceX',shares:35,proxyKey:'SPCX',color:'var(--light-teal)'},
   {sym:'IONQ',name:'IonQ',shares:22,proxyKey:'IONQ',color:'var(--light-teal)'},
-  {sym:'NVDA',name:'NVIDIA',shares:1,proxyKey:'NVDA',color:'var(--light-teal)'},
+  {sym:'NVDA',name:'NVIDIA',shares:12,proxyKey:'NVDA',color:'var(--light-teal)'},
   {sym:'MU',name:'Micron',shares:1,proxyKey:'MU',color:'var(--light-teal)'},
-  {sym:'MRVL',name:'Marvell',shares:1,proxyKey:'MRVL',color:'var(--light-teal)'},
+  {sym:'MRVL',name:'Marvell',shares:7,proxyKey:'MRVL',color:'var(--light-teal)'},
   {sym:'ALAB',name:'Astera Labs',shares:2,proxyKey:'ALAB',color:'var(--light-teal)'},
   {sym:'LRCX',name:'Lam Research',shares:2,proxyKey:'LRCX',color:'var(--light-teal)'},
 ];
@@ -996,8 +996,8 @@ function inlineDelete(type,mpId){
 
 // Source-side quantity changes: a saved phone override for the same row would mask
 // the new baseline, so drop that row's override once per revision.
-const BASELINE_REV='2026-12-14-btc-sol-sui';
-const BASELINE_CHANGED=['crypto_bitcoin','crypto_solana','crypto_sui'];
+const BASELINE_REV='2026-12-14-equities';
+const BASELINE_CHANGED=['crypto_bitcoin','crypto_solana','crypto_sui','equities_MSTR','equities_SPCX','equities_NVDA','equities_MRVL'];
 // On load: apply any saved qty overrides to hardcoded arrays
 function applyOverrides(pf){
   const OK=pf.prefix+'portfolio-qty-override';
