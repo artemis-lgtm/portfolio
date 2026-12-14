@@ -489,10 +489,10 @@
    HOLDINGS — hardcoded baseline
    ══════════════════════════════════════════════════════════════ */
 const P_CRYPTO=[
-  {id:'bitcoin',sym:'BTC',qty:13.48756,color:'var(--light-teal)',top:true},
+  {id:'bitcoin',sym:'BTC',qty:14.5603,color:'var(--light-teal)',top:true},
   {id:'ethereum',sym:'ETH',qty:41.83,color:'var(--light-teal)',top:true},
-  {id:'solana',sym:'SOL',qty:1155,color:'var(--light-teal)',top:true},
-  {id:'sui',sym:'SUI',qty:21532,color:'var(--light-teal)',top:true},
+  {id:'solana',sym:'SOL',qty:1460,color:'var(--light-teal)',top:true},
+  {id:'sui',sym:'SUI',qty:22264,color:'var(--light-teal)',top:true},
   {id:'chainlink',sym:'LINK',qty:1754,color:'var(--light-teal)',top:true},
   {id:'avalanche-2',sym:'AVAX',qty:866.5,color:'var(--light-teal)',top:true},
   {id:'sei-network',sym:'SEI',qty:71893,color:'var(--light-teal)'},
@@ -996,8 +996,8 @@ function inlineDelete(type,mpId){
 
 // Source-side quantity changes: a saved phone override for the same row would mask
 // the new baseline, so drop that row's override once per revision.
-const BASELINE_REV='2026-11-12-equities';
-const BASELINE_CHANGED=['equities_SPCX'];
+const BASELINE_REV='2026-12-14-btc-sol-sui';
+const BASELINE_CHANGED=['crypto_bitcoin','crypto_solana','crypto_sui'];
 // On load: apply any saved qty overrides to hardcoded arrays
 function applyOverrides(pf){
   const OK=pf.prefix+'portfolio-qty-override';
